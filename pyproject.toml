@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "channelcrew-insights"
+version = "0.1.0"
+description = "Learn what works on your own YouTube and Instagram channel, with honest answers when there is not enough data."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "ChannelCrew contributors" }]
+dependencies = ["channelcrew-core>=0.1.0"]
+
+[project.scripts]
+channelcrew-insights = "channelcrew_insights.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/channelcrew_insights"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
